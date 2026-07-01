@@ -1,0 +1,107 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap");
+
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ===========================
+   Theme
+=========================== */
+
+:root {
+  /* Color Palette */
+  --primary: #2563eb;
+  --secondary: #60a5fa;
+  --accent: #fbbf24;
+
+  --background: #f8fafc;
+  --surface: #ffffff;
+
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+
+  --radius: 12px;
+}
+
+/* ===========================
+   Tailwind Theme
+=========================== */
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: var(--radius);
+  --radius-xl: 18px;
+}
+
+/* ===========================
+   Base
+=========================== */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-text font-sans antialiased;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+/* ===========================
+   Components
+=========================== */
+
+@layer components {
+  .container-page {
+    @apply mx-auto max-w-7xl px-4 md:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-lg border border-border bg-surface shadow-sm;
+  }
+
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold text-text md:text-4xl;
+  }
+
+  .section-subtitle {
+    @apply mt-2 text-muted;
+  }
+
+  .btn-primary {
+    @apply rounded-lg bg-primary px-5 py-2.5 font-medium text-white transition hover:bg-secondary;
+  }
+
+  .btn-outline {
+    @apply rounded-lg border border-primary px-5 py-2.5 font-medium text-primary transition hover:bg-primary hover:text-white;
+  }
+}

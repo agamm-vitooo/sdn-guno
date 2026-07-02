@@ -9,104 +9,266 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteRouteImport } from './routes/auth/route'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
+import { Route as websiteRouteRouteImport } from './routes/(website)/route'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as websiteIndexRouteImport } from './routes/(website)/index'
+import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as websiteAboutRouteImport } from './routes/(website)/about'
+import { Route as AdminPortalIndexRouteImport } from './routes/admin/portal/index'
+import { Route as AdminPortalTambahRouteImport } from './routes/admin/portal/tambah'
+import { Route as AdminPortalEditIdRouteImport } from './routes/admin/portal/edit.$id'
 
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const AuthRouteRoute = AuthRouteRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const websiteRouteRoute = websiteRouteRouteImport.update({
+  id: '/(website)',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/admin/',
-  path: '/admin/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const websiteIndexRoute = websiteIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => websiteRouteRoute,
+} as any)
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const websiteAboutRoute = websiteAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => websiteRouteRoute,
+} as any)
+const AdminPortalIndexRoute = AdminPortalIndexRouteImport.update({
+  id: '/portal/',
+  path: '/portal/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminPortalTambahRoute = AdminPortalTambahRouteImport.update({
+  id: '/portal/tambah',
+  path: '/portal/tambah',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminPortalEditIdRoute = AdminPortalEditIdRouteImport.update({
+  id: '/portal/edit/$id',
+  path: '/portal/edit/$id',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/login': typeof LoginRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/auth': typeof AuthRouteRouteWithChildren
+  '/about': typeof websiteAboutRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/': typeof websiteIndexRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/portal/tambah': typeof AdminPortalTambahRoute
+  '/admin/portal/': typeof AdminPortalIndexRoute
+  '/admin/portal/edit/$id': typeof AdminPortalEditIdRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/login': typeof LoginRoute
+  '/auth': typeof AuthRouteRouteWithChildren
+  '/about': typeof websiteAboutRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/': typeof websiteIndexRoute
   '/admin': typeof AdminIndexRoute
+  '/admin/portal/tambah': typeof AdminPortalTambahRoute
+  '/admin/portal': typeof AdminPortalIndexRoute
+  '/admin/portal/edit/$id': typeof AdminPortalEditIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/login': typeof LoginRoute
+  '/(website)': typeof websiteRouteRouteWithChildren
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/auth': typeof AuthRouteRouteWithChildren
+  '/(website)/about': typeof websiteAboutRoute
+  '/auth/login': typeof AuthLoginRoute
+  '/(website)/': typeof websiteIndexRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/portal/tambah': typeof AdminPortalTambahRoute
+  '/admin/portal/': typeof AdminPortalIndexRoute
+  '/admin/portal/edit/$id': typeof AdminPortalEditIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/login' | '/admin/'
+  fullPaths:
+    | '/admin'
+    | '/auth'
+    | '/about'
+    | '/auth/login'
+    | '/'
+    | '/admin/'
+    | '/admin/portal/tambah'
+    | '/admin/portal/'
+    | '/admin/portal/edit/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/login' | '/admin'
-  id: '__root__' | '/' | '/about' | '/login' | '/admin/'
+  to:
+    | '/auth'
+    | '/about'
+    | '/auth/login'
+    | '/'
+    | '/admin'
+    | '/admin/portal/tambah'
+    | '/admin/portal'
+    | '/admin/portal/edit/$id'
+  id:
+    | '__root__'
+    | '/(website)'
+    | '/admin'
+    | '/auth'
+    | '/(website)/about'
+    | '/auth/login'
+    | '/(website)/'
+    | '/admin/'
+    | '/admin/portal/tambah'
+    | '/admin/portal/'
+    | '/admin/portal/edit/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
-  LoginRoute: typeof LoginRoute
-  AdminIndexRoute: typeof AdminIndexRoute
+  websiteRouteRoute: typeof websiteRouteRouteWithChildren
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  AuthRouteRoute: typeof AuthRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/(website)': {
+      id: '/(website)'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof websiteRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
       id: '/admin/'
-      path: '/admin'
+      path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/(website)/': {
+      id: '/(website)/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof websiteIndexRouteImport
+      parentRoute: typeof websiteRouteRoute
+    }
+    '/auth/login': {
+      id: '/auth/login'
+      path: '/login'
+      fullPath: '/auth/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/(website)/about': {
+      id: '/(website)/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof websiteAboutRouteImport
+      parentRoute: typeof websiteRouteRoute
+    }
+    '/admin/portal/': {
+      id: '/admin/portal/'
+      path: '/portal'
+      fullPath: '/admin/portal/'
+      preLoaderRoute: typeof AdminPortalIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/portal/tambah': {
+      id: '/admin/portal/tambah'
+      path: '/portal/tambah'
+      fullPath: '/admin/portal/tambah'
+      preLoaderRoute: typeof AdminPortalTambahRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/portal/edit/$id': {
+      id: '/admin/portal/edit/$id'
+      path: '/portal/edit/$id'
+      fullPath: '/admin/portal/edit/$id'
+      preLoaderRoute: typeof AdminPortalEditIdRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-  LoginRoute: LoginRoute,
+interface websiteRouteRouteChildren {
+  websiteAboutRoute: typeof websiteAboutRoute
+  websiteIndexRoute: typeof websiteIndexRoute
+}
+
+const websiteRouteRouteChildren: websiteRouteRouteChildren = {
+  websiteAboutRoute: websiteAboutRoute,
+  websiteIndexRoute: websiteIndexRoute,
+}
+
+const websiteRouteRouteWithChildren = websiteRouteRoute._addFileChildren(
+  websiteRouteRouteChildren,
+)
+
+interface AdminRouteRouteChildren {
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminPortalTambahRoute: typeof AdminPortalTambahRoute
+  AdminPortalIndexRoute: typeof AdminPortalIndexRoute
+  AdminPortalEditIdRoute: typeof AdminPortalEditIdRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminIndexRoute: AdminIndexRoute,
+  AdminPortalTambahRoute: AdminPortalTambahRoute,
+  AdminPortalIndexRoute: AdminPortalIndexRoute,
+  AdminPortalEditIdRoute: AdminPortalEditIdRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
+interface AuthRouteRouteChildren {
+  AuthLoginRoute: typeof AuthLoginRoute
+}
+
+const AuthRouteRouteChildren: AuthRouteRouteChildren = {
+  AuthLoginRoute: AuthLoginRoute,
+}
+
+const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
+  AuthRouteRouteChildren,
+)
+
+const rootRouteChildren: RootRouteChildren = {
+  websiteRouteRoute: websiteRouteRouteWithChildren,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
+  AuthRouteRoute: AuthRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

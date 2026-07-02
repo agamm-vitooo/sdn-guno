@@ -1,39 +1,36 @@
-import { useEffect, useCallback } from "react";
-import { authService } from "@/services/auth.services";
+import { useEffect } from "react";
+import { onAuthStateChanged } from "firebase/auth";
+
+import { auth } from "@/lib/firebase";
 import { useAuthStore } from "@/stores/auth.store";
 
-interface AuthProviderProps {
+interface Props {
   children: React.ReactNode;
 }
 
-export default function AuthProvider({ children }: AuthProviderProps) {
-  const { setUser, setLoading, clearUser } = useAuthStore();
+export default function AuthProvider({
+  children,
+}: Props) {
+  const {
+    setUser,
+    clearUser,
+    setLoading,
+  } = useAuthStore();
 
-  const initializeAuth = useCallback(() => {
-    // Set loading state initially
+  useEffect(() => {
     setLoading(true);
 
-    // Listen for auth state changes from Firebase
-    const unsubscribe = authService.onAuthChanged((user) => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         setUser(user);
       } else {
         clearUser();
       }
-      // Auth state is now determined, stop loading
-      setLoading(false);
     });
 
-    // Cleanup subscription on unmount
-    return unsubscribe;
-  }, [setUser, setLoading, clearUser]);
-
-  useEffect(() => {
-    const unsubscribe = initializeAuth();
-    return () => {
-      unsubscribe();
-    };
-  }, [initializeAuth]);
+    return () => unsubscribe();
+  }, [setUser, clearUser, setLoading]);
 
   return <>{children}</>;
 }
+

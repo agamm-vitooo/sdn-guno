@@ -3,7 +3,7 @@ import { GraduationCap } from "lucide-react";
 
 import LoginForm from "#/auth/LoginForm";
 
-export const Route = createFileRoute("/login")({
+export const Route = createFileRoute("/auth/login")({
   component: LoginPage,
   validateSearch: (search: Record<string, unknown>) => {
     return {
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/login")({
 });
 
 function LoginPage() {
-  const search = useSearch({ from: '/login' });
+  const search = useSearch({ from: '/auth/login' });
   return (
     <main className="min-h-screen bg-background">
       <div className="container-page grid min-h-screen items-center gap-12 lg:grid-cols-2">

@@ -4,7 +4,7 @@ import heroImage from "@/assets/hero.webp";
 
 import Button from "@/components/UI/button";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/(website)/")({
   component: HomePage,
 });
 

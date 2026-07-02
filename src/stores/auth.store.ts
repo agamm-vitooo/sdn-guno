@@ -1,40 +1,59 @@
 import { create } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
 import type { User } from "firebase/auth";
 
 interface AuthState {
   user: User | null;
+  role: string | null;
+
   loading: boolean;
+  initialized: boolean;
+
   error: string | null;
 
-  setUser: (user: User | null) => void;
+  setUser: (user: User | null, role?: string) => void;
   setLoading: (loading: boolean) => void;
+  setInitialized: (initialized: boolean) => void;
   setError: (error: string | null) => void;
   clearUser: () => void;
 }
 
-export const useAuthStore = create<AuthState>()(
-  persist(
-    (set) => ({
-      user: null,
-      loading: true,
+export const useAuthStore = create<AuthState>((set) => ({
+  user: null,
+  role: null,
+
+  loading: true,
+  initialized: false,
+
+  error: null,
+
+  setUser: (user, role = null) =>
+    set({
+      user,
+      role,
+      loading: false,
+      initialized: true,
       error: null,
-
-      setUser: (user) => set({ user, loading: false, error: null }),
-
-      setLoading: (loading) => set({ loading }),
-
-      setError: (error) => set({ error, loading: false }),
-
-      clearUser: () => set({ user: null, loading: false, error: null }),
     }),
-    {
-      name: "auth-storage",
-      storage: createJSONStorage(() => localStorage),
-      partialize: (state) => ({
-        user: state.user,
-        error: state.error,
-      }),
-    }
-  )
-);
+
+  setLoading: (loading) =>
+    set({ loading }),
+
+  setInitialized: (initialized) =>
+    set({ initialized }),
+
+  setError: (error) =>
+    set({
+      error,
+      loading: false,
+      initialized: true,
+    }),
+
+  clearUser: () =>
+    set({
+      user: null,
+      role: null,
+      loading: false,
+      initialized: true,
+      error: null,
+    }),
+}));

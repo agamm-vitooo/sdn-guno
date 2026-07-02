@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { toast } from "sonner";
+import Icon from "@/assets/icon.webp";
 
 import Button from "@/components/UI/button";
 import { authService } from "@/services/auth.services";
@@ -78,7 +79,7 @@ export default function LoginForm() {
     <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-8 shadow-lg">
       <div className="mb-8 text-center">
         <img
-          src="/assets/icon.webp"
+          src={Icon}
           alt="Logo SD Negeri 1 Guno"
           className="mx-auto mb-4 h-20 w-20 object-contain"
         />
